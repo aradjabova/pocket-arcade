@@ -100,6 +100,44 @@ function mouth(ctx, x, y, w, kind, ink) {
     if (kind === 'fang') fang(x + w * 0.35); else { fang(x - w * 0.32); fang(x + w * 0.32); }
   }
 }
+
+// ---------- Sleek look (Dec 3): no blush, sharp glowing eyes, small stern mouths, deeper colors ----------
+// The cozy games (Cozy Acres, Bake Shop, Critter Quest, Veggie Heroes) don't use this kit, so this only
+// changes the action and puzzle games. Set Art.SLEEK = false before drawing to get the old cute look.
+Art.SLEEK = true;
+const cuteEyes = eyes, cuteMouth = mouth, cuteBlush = blush, cuteGloss = gloss;
+blush = function () { if (!Art.SLEEK) cuteBlush.apply(null, arguments); };
+gloss = function (ctx, x, y, w, h, rot, a) { cuteGloss(ctx, x, y, w, h, rot, Art.SLEEK ? (a == null ? 0.55 : a) * 0.45 : a); };
+eyes = function (ctx, x, y, gap, s, mood, lx, ly, ink) {
+  if (!Art.SLEEK || mood === 'hurt') return cuteEyes(ctx, x, y, gap, s, mood, lx, ly, ink);
+  ink = ink || INK; lx = lx || 0; ly = ly || 0;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const glowCol = Art.SLEEK_EYE || '#8ff3ff';
+  const one = (ex, side) => {
+    if (mood === 'blink' || mood === 'sleepy') { ctx.strokeStyle = ink; ctx.lineWidth = s * 0.4; ctx.beginPath(); ctx.moveTo(ex - s * 0.8, y); ctx.lineTo(ex + s * 0.8, y); ctx.stroke(); return; }
+    const slant = mood === 'angry' ? 0.42 : mood === 'sad' ? -0.32 : 0.2;
+    const h = mood === 'happy' ? 0.38 : mood === 'wow' ? 0.95 : 0.62;
+    const cx = ex + lx * s * 0.2, cy = y + ly * s * 0.2;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-side * slant);
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(0, 0, s * 1.0, s * h + s * 0.16, 0, 0, 7); ctx.fill();
+    const g = ctx.createLinearGradient(0, -s * h, 0, s * h); g.addColorStop(0, '#ffffff'); g.addColorStop(1, glowCol);
+    ctx.shadowColor = glowCol; ctx.shadowBlur = s * 1.2;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.78, s * h * 0.78, 0, 0, 7); ctx.fill();
+    ctx.restore();
+    if (mood === 'angry' || mood === 'normal' || !mood) { ctx.strokeStyle = ink; ctx.lineWidth = s * (mood === 'angry' ? 0.55 : 0.42); ctx.beginPath(); ctx.moveTo(ex + side * s * 1.1, y - s * (mood === 'angry' ? 1.45 : 1.3)); ctx.lineTo(ex - side * s * 0.7, y - s * (mood === 'angry' ? 0.72 : 1.0)); ctx.stroke(); }
+  };
+  one(x - gap, -1); one(x + gap, 1);
+};
+mouth = function (ctx, x, y, w, kind, ink) {
+  if (!Art.SLEEK || kind === 'fang' || kind === 'teeth') return cuteMouth(ctx, x, y, w, kind, ink);
+  ink = ink || INK; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1, w * 0.3);
+  const k = kind === 'tiny' ? 0.35 : kind === 'open' || kind === 'grin' || kind === 'o' ? 0.55 : 0.45;
+  ctx.beginPath(); ctx.moveTo(x - w * k, y); ctx.lineTo(x + w * k, y); ctx.stroke();
+};
+const cutePart = part;
+const deepCol = col => (typeof col === 'string' && col[0] === '#' && col.length === 7) ? Art.mix(Art.mix(col, '#6b7184', 0.18), '#10131f', 0.14) : col;
+part = function (ctx, path, col, o) { return cutePart(ctx, path, Art.SLEEK ? deepCol(col) : col, o); };
+Art.deep = deepCol;
 Art.eyes = eyes; Art.mouth = mouth; Art.blush = blush; Art.gloss = gloss;
 
 // A leaf shape pointing along +x from the origin
