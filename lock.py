@@ -13,7 +13,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ITER = 250000
 PAGES = ['index.html', 'survivor.html', 'merge.html', 'blocks.html', '2048.html', 'breaker.html', 'stack.html',
-         'sudoku.html', 'nonogram.html', 'hop.html', 'dash.html', 'defense.html', 'evolve.html', 'idle.html', 'dungeon.html', 'bakery.html', 'critters.html', 'farm.html', 'army.html', 'dragon.html', 'veggie.html']
+         'sudoku.html', 'nonogram.html', 'hop.html', 'dash.html', 'defense.html', 'evolve.html', 'idle.html', 'dungeon.html', 'bakery.html', 'critters.html', 'farm.html', 'army.html', 'dragon.html', 'veggie.html', 'chess.html']
 b64 = lambda b: base64.b64encode(b).decode()
 
 STUB = '''<!DOCTYPE html>

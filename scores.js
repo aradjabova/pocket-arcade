@@ -18,7 +18,9 @@
     { id: 'dungeon', name: 'Deep Burrow', keys: ['dun_best'], unit: 'floor' },
     { id: 'defense', name: 'Garden Defense', keys: ['td_best0', 'td_best1', 'td_best2'], unit: 'wave' },
     { id: 'sudoku', name: 'Sudoku', keys: ['sudoku_solved'], unit: 'solved' },
-    { id: 'nonogram', name: 'Picture Logic', keys: ['nono_done'], count: true, unit: 'pictures' }
+    { id: 'nonogram', name: 'Picture Logic', keys: ['nono_done'], count: true, unit: 'pictures' },
+    { id: 'chess', name: 'Chess', keys: ['chess_points'], unit: 'points' },
+    { id: 'farm', name: 'Cozy Acres', keys: ['acres_best'], unit: 'farm level' }
   ];
   if (typeof Store === 'undefined') return;
   const byKey = {};
@@ -92,6 +94,8 @@
 .lb-name input{width:100%;height:50px;border:0;border-radius:14px;padding:0 14px;background:var(--deep);color:var(--ink);font:inherit;font-size:18px;margin-bottom:14px;text-align:center}
 .lb-name input:focus-visible{outline:3px solid var(--sun)}
 .lb-card{max-height:86vh;overflow-y:auto}
+.bar .lb-tro{min-width:38px;padding:0 6px}
+@media (max-width:420px){.bar{gap:6px}.bar .lb-tro{min-width:34px;padding:0 4px}.bar h1{font-size:18px}}
 .lb-head{display:flex;align-items:center;gap:8px}
 .lb-head h2{margin:0 auto 6px 0}
 .lb-gear{appearance:none;border:0;background:var(--panel2);color:var(--ink);border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer}
@@ -202,7 +206,7 @@
       sync();
     };
     for (const bar of document.querySelectorAll('.bar')) {
-      const b = document.createElement('button'); b.className = 'btn'; b.textContent = '🏆'; b.setAttribute('aria-label', 'Family leaderboard');
+      const b = document.createElement('button'); b.className = 'btn lb-tro'; b.textContent = '🏆'; b.setAttribute('aria-label', 'Family leaderboard');
       b.onclick = open; b.style.display = showOn() ? '' : 'none'; trophies.push(b);
       const h1 = bar.querySelector('h1'); h1 && h1.nextSibling ? bar.insertBefore(b, h1.nextSibling) : bar.appendChild(b);
     }
