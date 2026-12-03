@@ -1,0 +1,44 @@
+/* Pocket Arcade shared styles.
+   VOICE: playful, candy-bright pieces on a calm deep-teal cabinet.
+   IDEA: a little handheld arcade cabinet; each game is a screen inside it.
+   COLOUR: deep teal ground, panel teal, six candy colours for pieces.
+   TYPE: the phone's own rounded system font (ui-rounded), so it works offline. */
+:root{
+  --bg:#0e2f33;--deep:#0a2326;--panel:#15434a;--panel2:#1d5760;--ink:#f6f2e7;--dim:#a9c6c3;
+  --coral:#ff6b6b;--sun:#ffc93c;--mint:#3ddc97;--sky:#4cc9f0;--grape:#9b5de5;--pink:#f15bb5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font:16px/1.4 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overscroll-behavior:none}
+a{color:inherit}
+.game{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overflow:hidden}
+.bar{width:100%;max-width:480px;display:flex;align-items:center;gap:8px}
+.bar h1{font-size:20px;margin:0 auto 0 4px;font-weight:800;letter-spacing:.2px}
+.btn{appearance:none;border:0;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;
+  min-width:44px;height:44px;padding:0 12px;border-radius:14px;display:inline-grid;place-items:center;
+  text-decoration:none;cursor:pointer;flex:none}
+.btn:active{transform:translateY(1px);background:var(--panel2)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.big{height:52px;padding:0 26px;font-size:18px;background:var(--sun);color:#2b1d00;border-radius:16px}
+.btn[disabled]{opacity:.35}
+.stats{width:100%;max-width:480px;display:flex;gap:8px;margin-top:10px}
+.stat{background:var(--panel);border-radius:14px;padding:6px 12px;flex:1;text-align:center}
+.stat span{display:block;font-size:12px;color:var(--dim);font-weight:700}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.15}
+.overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,22,24,.78);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);z-index:20;padding:20px}
+.overlay.on{display:grid}
+.card{background:var(--panel);border-radius:24px;padding:28px 24px;text-align:center;width:min(330px,100%);
+  box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.card h2{margin:0 0 6px;font-size:30px;line-height:1.05}
+.card p{margin:0 0 18px;color:var(--dim)}
+.card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.float{position:fixed;z-index:15;pointer-events:none;font-weight:900;font-size:26px;color:var(--sun);
+  text-shadow:0 3px 0 rgba(0,0,0,.35);animation:floatUp .9s ease-out forwards;white-space:nowrap;transform:translateX(-50%)}
+@keyframes floatUp{0%{opacity:0;margin-top:10px}15%{opacity:1}100%{opacity:0;margin-top:-50px}}
+.hint{color:var(--dim);font-size:14px;text-align:center;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
