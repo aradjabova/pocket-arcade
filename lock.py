@@ -107,7 +107,9 @@ def key_for(password, salt):
 
 def lock(src, out, password):
     os.makedirs(out, exist_ok=True)
-    salt = os.urandom(16)
+    # Every page uses the same salt: the phone saves one key after the password is entered once,
+    # and that key only opens pages locked with this same salt.
+    salt = base64.b64decode('E+ju2332JGGsbo3xKOOBIA==')
     k = AESGCM(key_for(password, salt))
     for name in sorted(os.listdir(src)):
         p = os.path.join(src, name)

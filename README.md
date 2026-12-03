@@ -13,14 +13,14 @@ Twenty-one ad-free games made for iPhone. No ads, no tracking, no accounts, no w
 | **Bake Shop** | Bakery match-3 with striped treats, golden whisks and level goals. No lives or timers. |
 | **Sudoku** | Four difficulties, notes, undo and hints. Every puzzle has exactly one answer. |
 | **Picture Logic** | Nonograms: fill squares to match the number clues and reveal a picture. Endless random puzzles too. |
-| **Critter Quest** | Pick a starter, catch wild critters, beat three area champions. Starters evolve twice. |
-| **Deep Burrow** | Turn-based dungeon crawler. Tap or swipe to move, walk into monsters to fight. |
-| **Garden Defense** | Tower defense with four plant towers, upgrades and three maps. |
+| **Critter Quest** | Creature collector: pick 1 of 3 starters, catch 28 critters, beat 3 Champions for 3 Badges, then climb the Champion Tower. Daily Trek and rare Sparkle critters. |
+| **Deep Burrow** | Story dungeon crawler: tap to walk, rescue Sprout's lost family across 25 floors and 5 bosses, grow Sprout with cards and gear, and upgrade the Home Burrow between runs. |
+| **Garden Defense** | Story tower defense: 8 chapters, 8 plant towers with special forms, Garden Lab and endless mode. |
 | **Chess** | Play the computer at four levels with a coach that explains good and bad moves, hints and a danger view. Or learn step by step with 19 hands-on lessons and checkmate puzzles. Two-player mode too. |
-| **Veggie Heroes** | Pick a hero, tap a garden patch to plant it, and the sprinklers grow it into a fighter. Stop the junk food before it reaches your garden. Win cards to level up heroes. |
-| **Army March** | Idle battler. Soldiers march out on their own to stop goblins on a winding road. Level up and unlock units, tap to throw fire bombs, and retire for permanent medals from level 15. |
-| **Sprout Squad** | Idle battler. Heroes fight on their own and evolve, and earn gold while you are away. |
-| **Cozy Acres** | Pixel island farm. Tap to walk and do things: dig, plant, water, harvest, chop, mine and fish. Explore the fog for treasure, fill villager requests, raise chickens and cows, cook, decorate and adopt a pet. Crops grow while you are away. Drag to look around. |
+| **Veggie Heroes** | Plant veggie heroes on garden patches (tap or drag) and stop the junk food before it reaches your garden. Upgrade patches with stars. |
+| **Army March** | Idle battler: troops march out to stop goblins. Level up 5 units, pick power-up cards, throw fire bombs, and retire for medals from level 15. |
+| **Sprout Squad** | Idle battler with a story (The Great Wilt): 5 heroes with 4 forms each, weapons, relics, 5 worlds that get their color back, and Replant to grow stronger. Earns while you are away. |
+| **Cozy Acres** | Pixel island farm: pick a girl or boy farmer, drag to walk, farm 18 crops, raise 6 kinds of animals, build and expand, sail to 2 more islands with a mine, and visit family farms to leave hearts and send gifts. |
 | **Block Fit** | Drag pieces onto the 8x8 board. Fill a row or column to clear it. Clear several in a row for combo points. Your game is saved if you close it. |
 | **2048** | Swipe to slide tiles. Matching numbers merge. Free undo. |
 | **Brick Breaker** | Drag to move the paddle, lift your finger to launch. Endless levels, plus multi ball, wide paddle and extra life power ups. |

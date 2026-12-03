@@ -20,7 +20,9 @@
     { id: 'sudoku', name: 'Sudoku', keys: ['sudoku_solved'], unit: 'solved' },
     { id: 'nonogram', name: 'Picture Logic', keys: ['nono_done'], count: true, unit: 'pictures' },
     { id: 'chess', name: 'Chess', keys: ['chess_points'], unit: 'points' },
-    { id: 'farm', name: 'Cozy Acres', keys: ['acres_best'], unit: 'farm level' }
+    { id: 'farm', name: 'Cozy Acres', keys: ['acres_best'], unit: 'farm level' },
+    { id: 'critters', name: 'Critter Quest', keys: ['crit_tower'], unit: 'tower floor' },
+    { id: 'idle', name: 'Sprout Squad', keys: ['idle_best'], unit: 'stage' }
   ];
   if (typeof Store === 'undefined') return;
   const byKey = {};
