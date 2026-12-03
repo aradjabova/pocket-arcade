@@ -42,3 +42,18 @@ try {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 } catch (e) {}
+
+// Keep the page (and the app around it) from scrolling or bouncing while you play,
+// so swipes and drags always reach the game. Lists and pop-ups can still scroll.
+document.addEventListener('touchmove', e => {
+  if (e.touches.length > 1) return;
+  if (e.target.closest && e.target.closest('.list,.pane,.scroll,.overlay,.seeds,.lvls,.shop,.home,[data-scroll]')) return;
+  if (e.cancelable) e.preventDefault();
+}, { passive: false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+// Small screen shake helper for games
+function shake(el, px) {
+  if (!el || !el.animate) return;
+  try { el.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${px}px,${-px / 2}px)` }, { transform: `translate(${-px}px,${px / 2}px)` }, { transform: 'translate(0,0)' }], { duration: 220, easing: 'ease-out' }); } catch (e) {}
+}

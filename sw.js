@@ -1,5 +1,5 @@
 // Offline support: serve saved copies right away, refresh them in the background.
-const CACHE = 'pocket-arcade-v3';
+const CACHE = 'pocket-arcade-v4';
 const FILES = ['./', 'index.html', 'blocks.html', '2048.html', 'breaker.html', 'stack.html', 'survivor.html', 'merge.html', 'sudoku.html', 'nonogram.html', 'hop.html', 'dash.html', 'defense.html', 'evolve.html', 'idle.html', 'dungeon.html', 'bakery.html', 'critters.html', 'farm.html',
   'art-beetle.png', 'art-blueberry.png', 'art-cake.png', 'art-can.png', 'art-carrot.png', 'art-chicken.png', 'art-cookie.png', 'art-corn.png', 'art-cow.png', 'art-egg.png', 'art-golem.png', 'art-grown.png', 'art-hedgehog.png', 'art-loaf.png', 'art-maple.png', 'art-milk.png', 'art-moth.png', 'art-newt.png', 'art-pine1.png', 'art-pine2.png', 'art-pine3.png', 'art-pumpkin.png', 'art-seeds.png', 'art-sheep.png', 'art-shroom.png', 'art-slime.png', 'art-sprout.png', 'art-stormbird.png', 'art-strawberry.png', 'art-sunflower.png', 'art-tea.png', 'art-tiramisu.png', 'art-tomato.png', 'art-vine1.png', 'art-vine2.png', 'art-vine3.png', 'art-wheat.png',
   'common.css', 'common.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
