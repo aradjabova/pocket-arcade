@@ -1,9 +1,10 @@
 # Pocket Arcade
 
-Seventeen ad-free games made for iPhone. No ads, no tracking, no accounts, no waiting for lives. Scores and saved games stay on your own phone.
+Twenty ad-free games made for iPhone. No ads, no tracking, no accounts, no waiting for lives. Scores and saved games stay on your own phone.
 
 | Game | How to play |
 | --- | --- |
+| **Dragon Shooter** | Drag to move. Your knight fires on its own. Break the numbered dragon body, then destroy the head before it reaches the fence. Coins buy upgrades, and clearing stages unlocks new weapons. |
 | **Sprout Survivor** | Drag anywhere to move. Sprout attacks on its own. Collect gems, pick an upgrade each level, and survive the swarm. Coins from each run buy permanent upgrades. |
 | **Cosmo Merge** | Drag to aim, lift to drop. Two matching planets merge into the next size up. Keep the jar below the line. Your jar is saved if you close it. |
 | **Sky Hop** | Hold the left or right side to steer while you bounce up. Springs, moving and crumbling platforms, and dandelions that carry you up. |
@@ -15,6 +16,8 @@ Seventeen ad-free games made for iPhone. No ads, no tracking, no accounts, no wa
 | **Critter Quest** | Pick a starter, catch wild critters, beat three area champions. Starters evolve twice. |
 | **Deep Burrow** | Turn-based dungeon crawler. Tap or swipe to move, walk into monsters to fight. |
 | **Garden Defense** | Tower defense with four plant towers, upgrades and three maps. |
+| **Veggie Heroes** | Pick a hero, tap a garden patch to plant it, and the sprinklers grow it into a fighter. Stop the junk food before it reaches your garden. Win cards to level up heroes. |
+| **Army March** | Idle battler. Soldiers march out on their own to stop goblins on a winding road. Level up and unlock units, tap to throw fire bombs, and retire for permanent medals from level 15. |
 | **Sprout Squad** | Idle battler. Heroes fight on their own and evolve, and earn gold while you are away. |
 | **Cozy Acres** | Plant crops that grow in real time, raise chickens and cows, and fill orders. |
 | **Block Fit** | Drag pieces onto the 8x8 board. Fill a row or column to clear it. Clear several in a row for combo points. Your game is saved if you close it. |
@@ -54,7 +57,7 @@ Scores and saved games live on each phone. On the arcade home screen, tap **Make
 ## Files
 
 - `index.html`: the arcade home screen
-- One `.html` file per game, plus `art-` for the pictures used in Bake Shop, Critter Quest and Cozy Acres
+- One `.html` file per game, plus `art-` for the pictures used in Bake Shop, Critter Quest, Cozy Acres, Army March, Dragon Shooter and Veggie Heroes
 - `common.css`, `common.js`: shared look, sound and saved scores
 - `sw.js`, `manifest.webmanifest`, `icon-*.png`: home screen app and offline support
 

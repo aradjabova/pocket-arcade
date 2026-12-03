@@ -1,7 +1,7 @@
 {
   "name": "Pocket Arcade",
   "short_name": "Arcade",
-  "description": "Seventeen ad-free games for iPhone.",
+  "description": "Twenty ad-free games for iPhone.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
