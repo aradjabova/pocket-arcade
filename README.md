@@ -1,11 +1,22 @@
 # Pocket Arcade
 
-Six ad-free games made for iPhone. No ads, no tracking, no accounts, no waiting for lives. Scores and saved games stay on your own phone.
+Seventeen ad-free games made for iPhone. No ads, no tracking, no accounts, no waiting for lives. Scores and saved games stay on your own phone.
 
 | Game | How to play |
 | --- | --- |
 | **Sprout Survivor** | Drag anywhere to move. Sprout attacks on its own. Collect gems, pick an upgrade each level, and survive the swarm. Coins from each run buy permanent upgrades. |
 | **Cosmo Merge** | Drag to aim, lift to drop. Two matching planets merge into the next size up. Keep the jar below the line. Your jar is saved if you close it. |
+| **Sky Hop** | Hold the left or right side to steer while you bounce up. Springs, moving and crumbling platforms, and dandelions that carry you up. |
+| **Sprout Dash** | Tap to jump, tap again to double jump, swipe down to slide. |
+| **Tide Pool** | Eat smaller creatures, avoid bigger ones, and pick a new trait each time you evolve. |
+| **Bake Shop** | Bakery match-3 with striped treats, golden whisks and level goals. No lives or timers. |
+| **Sudoku** | Four difficulties, notes, undo and hints. Every puzzle has exactly one answer. |
+| **Picture Logic** | Nonograms: fill squares to match the number clues and reveal a picture. Endless random puzzles too. |
+| **Critter Quest** | Pick a starter, catch wild critters, beat three area champions. Starters evolve twice. |
+| **Deep Burrow** | Turn-based dungeon crawler. Tap or swipe to move, walk into monsters to fight. |
+| **Garden Defense** | Tower defense with four plant towers, upgrades and three maps. |
+| **Sprout Squad** | Idle battler. Heroes fight on their own and evolve, and earn gold while you are away. |
+| **Cozy Acres** | Plant crops that grow in real time, raise chickens and cows, and fill orders. |
 | **Block Fit** | Drag pieces onto the 8x8 board. Fill a row or column to clear it. Clear several in a row for combo points. Your game is saved if you close it. |
 | **2048** | Swipe to slide tiles. Matching numbers merge. Free undo. |
 | **Brick Breaker** | Drag to move the paddle, lift your finger to launch. Endless levels, plus multi ball, wide paddle and extra life power ups. |
@@ -43,7 +54,7 @@ Scores and saved games live on each phone. On the arcade home screen, tap **Make
 ## Files
 
 - `index.html`: the arcade home screen
-- `survivor.html`, `merge.html`, `blocks.html`, `2048.html`, `breaker.html`, `stack.html`: one file per game
+- One `.html` file per game, plus `art-` for the pictures used in Bake Shop, Critter Quest and Cozy Acres
 - `common.css`, `common.js`: shared look, sound and saved scores
 - `sw.js`, `manifest.webmanifest`, `icon-*.png`: home screen app and offline support
 

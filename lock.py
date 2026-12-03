@@ -12,7 +12,8 @@ import base64, hashlib, json, os, re, shutil, sys
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ITER = 250000
-PAGES = ['index.html', 'survivor.html', 'merge.html', 'blocks.html', '2048.html', 'breaker.html', 'stack.html']
+PAGES = ['index.html', 'survivor.html', 'merge.html', 'blocks.html', '2048.html', 'breaker.html', 'stack.html',
+         'sudoku.html', 'nonogram.html', 'hop.html', 'dash.html', 'defense.html', 'evolve.html', 'idle.html', 'dungeon.html', 'bakery.html', 'critters.html', 'farm.html']
 b64 = lambda b: base64.b64encode(b).decode()
 
 STUB = '''<!DOCTYPE html>

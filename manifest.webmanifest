@@ -1,7 +1,7 @@
 {
   "name": "Pocket Arcade",
   "short_name": "Arcade",
-  "description": "Six ad-free games: Sprout Survivor, Cosmo Merge, Block Fit, 2048, Brick Breaker and Stack Up.",
+  "description": "Seventeen ad-free games for iPhone.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
