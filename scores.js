@@ -3,26 +3,39 @@
 (() => {
   const URL = 'https://script.google.com/macros/s/AKfycbzjhESd_JaHcYjm9pv1SAd2tZBwlECCEi6L0Nf9N8O8YGguEOeHnm1GiutdqZJhTQsP/exec'; // the Apps Script web app link goes here
   const GAMES = [
-    { id: 'dragon', name: 'Dragon Shooter', keys: ['drag_best'], unit: 'stage' },
+    { id: 'dragon', name: 'Dragon Slayer', keys: ['drag_best'], unit: 'stage' },
     { id: 'army', name: 'Army March', keys: ['army_best'], unit: 'level' },
     { id: 'veggie', name: 'Veggie Heroes', keys: ['veg_best'], unit: 'levels' },
     { id: '2048', name: '2048', keys: ['2048_best'] },
     { id: 'blocks', name: 'Block Fit', keys: ['blocks_best'] },
-    { id: 'breaker', name: 'Brick Breaker', keys: ['breaker_best'] },
-    { id: 'stack', name: 'Stack Up', keys: ['stack_best'] },
+    { id: 'breaker', name: 'Gem Breaker', keys: ['breaker_best'] },
+    { id: 'stack', name: 'Sky Tower', keys: ['stack_best'] },
     { id: 'merge', name: 'Cosmo Merge', keys: ['merge_best'] },
-    { id: 'hop', name: 'Sky Hop', keys: ['hop_best'] },
-    { id: 'dash', name: 'Sprout Dash', keys: ['dash_best'], suffix: 'm' },
-    { id: 'survivor', name: 'Sprout Survivor', keys: ['surv_best'], time: true },
-    { id: 'evolve', name: 'Tide Pool', keys: ['evo_best'] },
+    { id: 'hop', name: 'Sky Climb', keys: ['hop_best'] },
+    { id: 'dash', name: 'Rooftop Rush', keys: ['dash_best'], suffix: 'm' },
+    { id: 'survivor', name: 'Star Ranger', keys: ['surv_best'], time: true },
+    { id: 'evolve', name: 'Abyss', keys: ['evo_best'] },
     { id: 'dungeon', name: 'Deep Burrow', keys: ['dun_best'], unit: 'floor' },
     { id: 'defense', name: 'Garden Defense', keys: ['td_best0', 'td_best1', 'td_best2'], unit: 'wave' },
     { id: 'sudoku', name: 'Sudoku', keys: ['sudoku_solved'], unit: 'solved' },
     { id: 'nonogram', name: 'Picture Logic', keys: ['nono_done'], count: true, unit: 'pictures' },
-    { id: 'chess', name: 'Chess', keys: ['chess_points'], unit: 'points' },
+    { id: 'chess', name: 'Chess Academy', keys: ['chess_points'], unit: 'points' },
     { id: 'farm', name: 'Cozy Acres', keys: ['acres_best'], unit: 'farm level' },
     { id: 'critters', name: 'Critter Quest', keys: ['crit_tower'], unit: 'tower floor' },
-    { id: 'idle', name: 'Sprout Squad', keys: ['idle_best'], unit: 'stage' }
+    { id: 'idle', name: 'Bloom Squad', keys: ['idle_best'], unit: 'stage' },
+    { id: 'fourinrow', name: 'Four in a Row', keys: ['c4_best'], unit: 'beaten' },
+    { id: 'solitaire', name: 'Solitaire', keys: ['sol_done'], unit: 'wins' },
+    { id: 'dailyword', name: 'Daily Word', keys: ['word_best'], unit: 'day streak' },
+    { id: 'bottles', name: 'Bottle Sort', keys: ['bottles_best'], unit: 'level' },
+    { id: 'arrows', name: 'Arrow Escape', keys: ['arrows_best'], unit: 'level' },
+    { id: 'conveyor', name: 'Color Conveyor', keys: ['conveyor_best'], unit: 'paintings' },
+    { id: 'wash', name: 'Wash It Clean', keys: ['wash_best'], unit: 'jobs' },
+    { id: 'diner', name: 'Fish and Diner', keys: ['diner_best'], unit: 'coins in a night' },
+    { id: 'wave', name: 'Wave Guess', keys: ['wave_best'], unit: 'points' },
+    { id: 'colorstory', name: 'Color Story', keys: ['color_done'], unit: 'pictures' },
+    { id: 'crossstitch', name: 'Cross-Stitch Cottage', keys: ['stitch_done'], unit: 'frames' },
+    { id: 'stickers', name: 'Sticker Book', keys: ['stickers_done'], unit: 'trips' },
+    { id: 'bakery', name: 'Bake Shop', keys: ['bake_best'], unit: 'level' }
   ];
   if (typeof Store === 'undefined') return;
   const byKey = {};
@@ -221,8 +234,8 @@
     const sec = document.createElement('section'); sec.className = 'how'; sec.id = 'boards';
     sec.innerHTML = '<div class="lb-head"><h2>🏆 Family leaderboards</h2><button class="lb-gear" type="button" aria-label="Leaderboard settings">⚙️</button></div><div class="lb-body"><div class="lb-chips" role="tablist"></div><ul class="lb-list"></ul><p class="lb-me">Playing as <b data-lb-me></b> <button type="button">Change name</button></p></div><p class="lb-off" hidden>Leaderboards are turned off on this phone. Tap ⚙️ to turn them back on.</p>';
     sec.querySelector('.lb-gear').onclick = settings;
-    const firstHow = home.querySelector('section.how');
-    firstHow ? home.insertBefore(sec, firstHow) : home.appendChild(sec);
+    const mount = document.getElementById('boardsMount'), firstHow = home.querySelector('section.how');
+    if (mount) mount.appendChild(sec); else firstHow ? home.insertBefore(sec, firstHow) : home.appendChild(sec);
     let cur = Store.get('board_pick', 'dragon'), all = Store.get('board_cache', null);
     const chips = sec.querySelector('.lb-chips');
     for (const g of GAMES) {
@@ -245,7 +258,7 @@
     refreshHome();
   }
 
-  window.Scores = { sync, load, askName, games: GAMES };
+  window.Scores = { sync, load, askName, settings, games: GAMES };
   askName(false);
   sync();
 })();
